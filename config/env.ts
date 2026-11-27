@@ -1,6 +1,7 @@
 
 export type Env = {
     APP_PORT: number;
+    APP_HOST: string;
     DB_HOST: string;
     DB_PORT: number;
     DB_USER: string;
@@ -16,6 +17,10 @@ export const schema = {
         APP_PORT: {
             type: 'number',
             default: 3000,
+        },
+        APP_HOST: {
+            type: 'string',
+            default: '0.0.0.0',
         },
         DB_HOST: {
             type: 'string',

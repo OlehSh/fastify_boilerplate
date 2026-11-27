@@ -1,0 +1,70 @@
+networks:
+  internal:
+volumes:
+    pgdata:
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: pg_fastify_bp
+    ports:
+      - "${DB_PORT}:${DB_PORT}"
+    expose:
+      - ${DB_PORT}
+    environment:
+      POSTGRES_USER: "${DB_USER}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD}"
+      POSTGRES_DB: "${DB_NAME}"
+    networks:
+        - internal
+    volumes:
+      - pgdata:/fastify_bp/postgres/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+  app:
+    container_name: app_fastify_bp
+    build:
+      context: .
+      target: development
+    init: true
+    volumes:
+      - .:/app
+      - /node_modules
+    ports:
+      - ${APP_PORT}:${APP_PORT}
+    environment:
+      DB_HOST: postgres
+      APP_HOST: "localhost"
+    command: npm run dev
+    env_file:
+      - .env
+    networks:
+      - internal
+    depends_on:
+      postgres:
+        condition: service_healthy
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          initial_sync: true
+          ignore:
+            - node_modules/
+            - dist/
+            - package.json
+            - package-lock.json
+            - Dockerfile
+            - compose.yaml
+
+        - action: rebuild
+          path: package.json
+
+        - action: rebuild
+          path: package-lock.json
+
+        - action: rebuild
+          path: Dockerfile
