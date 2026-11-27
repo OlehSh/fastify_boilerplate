@@ -4,10 +4,12 @@
   "description": "Fastify boilerplate",
   "main": "index.ts",
   "scripts": {
+    "typecheck": "tsc --noEmit",
+    "typecheck:watch": "tsc --noEmit --watch",
     "build": "tsc -p tsconfig.json",
-    "start": "node index.js",
-    "dev": "tsnd --inspect --rs -- ./index.ts",
-    "test": "test"
+    "start": "node dist/index.js",
+    "dev": "node --watch --env-file-if-exists=.env index.ts",
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
@@ -24,8 +26,6 @@
   },
   "devDependencies": {
     "@types/node": "26.6.11",
-    "ts-node": "^10.9.2",
-    "ts-node-dev": "^2.0.0",
     "typescript":"^7.0.2"
   }
 }
