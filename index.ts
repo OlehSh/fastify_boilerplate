@@ -1,12 +1,11 @@
 import app from './app.ts';
 import './router.ts';
-const PORT = Number(process.env.APP_PORT) || 4000;
-
-
-app.listen({ port: PORT }, (err, address) => {
+import {type Env} from './config/env.ts';
+const config: Env = app.getEnvs<Env>();
+app.listen({ port: config.APP_PORT }, (err, address) => {
     if (err) {
-        console.error(err)
+        app.log.error(err)
         process.exit(1)
     }
-    console.log(`Server listening at ${address}`)
+    app.log.info(`Server listening at ${address}`)
 })

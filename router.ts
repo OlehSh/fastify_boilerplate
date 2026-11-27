@@ -1,6 +1,8 @@
-import server from './app.ts';
-server.get('/health', async (request, reply) => {
-    request.log.info('Health check endpoint called');
-    reply.code(201)
-    return { status: 'ok' }
-})
+import type { FastifyInstance, FastifyPluginAsync } from 'fastify';
+import healthRouter from './modules/health/healthRouter.ts';
+
+
+const router: FastifyPluginAsync = async (app: FastifyInstance) => {
+     app.register(healthRouter);
+};
+export default router;
