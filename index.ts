@@ -1,6 +1,8 @@
 import app from './app.ts';
 import './router.ts';
 import {type Env} from './config/env.ts';
+import './services/drizzle/pg.ts';
+
 const config: Env = app.getEnvs<Env>();
 app.listen({ 
     port: config.APP_PORT, 

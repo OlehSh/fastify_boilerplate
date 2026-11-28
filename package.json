@@ -11,7 +11,10 @@
     "start": "node dist/index.js",
     "dev": "node --watch --env-file-if-exists=.env index.ts",
     "test": "node --test",
-    "docker:up": "docker compose up --build --watch"
+    "docker:up": "docker compose up --build --watch",
+    "db:generate": " drizzle-kit generate",
+    "db:migrate": " drizzle-kit migrate",
+    "db:push": " drizzle-kit push"
   },
   "repository": {
     "type": "git",
@@ -24,11 +27,18 @@
   },
   "homepage": "https://github.com/OlehSh/fastify_boilerplate#readme",
   "dependencies": {
+    "@fastify/env": "^7.0.1",
+    "drizzle-orm": "^0.45.4",
     "fastify": "^5.12.8",
-    "@fastify/env": "7.0.1"
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@types/node": "26.6.11",
-    "typescript":"^7.0.2"
+    "@types/pg": "^8.6.7",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true
   }
 }
